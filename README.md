@@ -67,7 +67,7 @@ flowchart TB
   class S16,S17,S18,S19,S20,S21 pending
 ```
 
-**Dark blue:** this repository (P1S3), protocol steps 8–10. **Light blue:** the other finished scripts (P1S1 · P1S1_COCO_Dataset_Retriever, step 3; P1S2 · P1S2_Copy_Generator, steps 4–7; P1S3b · P1S3b_Pinned_Reference, step 9b; P1S4 · P1S4_Thresholds-from_Calibration, steps 11–15). **Grey:** protocol documents, not scripts. **Dashed:** scripts not written yet, or steps not used for now.
+**Dark blue:** this repository (P1S3), protocol steps 8–10. **Light blue:** the other finished scripts (P1S1 · P1S1_COCO_Dataset_Retriever, step 3; P1S2 · P1S2_Copy_Generator, steps 4–7; P1S3b · P1S3b_Pinned_Reference, step 9b; P1S4 · P1S4_Phase1_Analysis, steps 11–15). **Grey:** protocol documents, not scripts. **Dashed:** scripts not written yet, or steps not used for now.
 
 ## What it does
 
