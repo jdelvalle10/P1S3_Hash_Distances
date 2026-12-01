@@ -7,7 +7,7 @@ regenerates a copy: every PNG's SHA-256 is recomputed against step 2's manifests
 
 ## Where this script sits in the experiment
 
-The 21 steps of the experiment protocol (final version, approved 29 October 2026). Each script reads only the output of the script before it.
+The 21 steps of the experiment protocol (version 4, 1 December 2026; design approved 29 October 2026). Each script reads only the output of the scripts before it.
 
 ```mermaid
 flowchart TB
@@ -20,7 +20,7 @@ flowchart TB
   subgraph B["B. Build the dataset"]
     direction LR
     S3["3. Select 2,000 originals<br/>from COCO train + val<br/><b>P1S1</b>"]
-    S4["4. Partition<br/>1,000 calibration / 1,000 test<br/><b>P1S2</b>"]
+    S4["4. Partition 1,000 / 1,000<br/><i>keeps splice donors and<br/>reference pairs within a group</i><br/><b>P1S2</b>"]
     S5["5. Catalogues<br/>24 benign + 15 altering cells<br/><b>P1S2</b>"]
     S6["6. Generate and store<br/>every copy<br/><b>P1S2</b>"]
     S7["7. Visual QA<br/>contact sheets<br/><b>P1S2</b><br/><i>sheets made by P1S2;<br/>inspection by the researcher</i>"]
@@ -31,22 +31,23 @@ flowchart TB
     S8["8. Hash: aHash, dHash,<br/>pHash, wHash<br/><b>P1S3</b>"]
     S9["9. Distances to the original<br/>and unrelated pairs<br/><b>P1S3</b>"]
     S10["10. Sanity checks<br/>and counts per cell<br/><b>P1S3</b>"]
-    S8 --> S9 --> S10
+    S9b["9b. Pinned photograph:<br/>distance to every original<br/><b>P1S3b</b>"]
+    S8 --> S9 --> S10 --> S9b
   end
-  subgraph D["D. Phase 1, calibration half"]
+  subgraph D["D. Phase 1, all 2,000 originals"]
     direction LR
-    S11["11. Describe distributions"]
-    S12["12. Separation P0<br/>Wilcoxon, AUC"]
-    S13["13. Thresholds at α and β"]
-    S14["14. Uncertainty<br/>bootstrap, beta-binomial"]
-    S15["15. Cell check"]
+    S11["11. Describe distributions<br/>and the axis ceiling<br/><b>P1S4</b>"]
+    S12["12. Separation P0<br/>Wilcoxon, AUC<br/><b>P1S4</b>"]
+    S13["13. Error curves<br/>FPR, FNR, BER<br/>and reference points<br/><b>P1S4</b>"]
+    S14["14. Uncertainty<br/>bootstrap, beta-binomial<br/><b>P1S4</b>"]
+    S15["15. Cell check<br/><b>P1S4</b>"]
     S11 --> S12 --> S13 --> S14 --> S15
   end
-  subgraph E["E. Phase 2, test half"]
+  subgraph E["E. Phase 2, all 2,000 originals"]
     direction LR
-    S16["16. Validate thresholds"]
+    S16["16. Held-out validation<br/><i>not used for now</i>"]
     S17["17. Sweep 2,145<br/>threshold pairs"]
-    S18["18. Map: heatmaps,<br/>operating point"]
+    S18["18. Map: heatmaps,<br/>trade-off front"]
     S19["19. Break down by edit,<br/>area and cell"]
     S20["20. Compare hashes"]
     S16 --> S17 --> S18 --> S19 --> S20
@@ -61,12 +62,12 @@ flowchart TB
   classDef manual fill:#eeeeee,stroke:#888888,color:#333333
   classDef pending fill:#ffffff,stroke:#999999,color:#555555,stroke-dasharray:4 3
   class S8,S9,S10 this
-  class S3,S4,S5,S6,S7 other
+  class S3,S4,S5,S6,S7,S9b,S11,S12,S13,S14,S15 other
   class S1,S2 manual
-  class S11,S12,S13,S14,S15,S16,S17,S18,S19,S20,S21 pending
+  class S16,S17,S18,S19,S20,S21 pending
 ```
 
-**Dark blue:** this repository (P1S3), protocol steps 8, 9, 10. **Light blue:** the finished scripts before it (P1S1 · P1S1_COCO_Dataset_Retriever, step 3; P1S2 · P1S2_Copy_Generator, steps 4–7). **Grey:** protocol documents, not scripts. **Dashed:** scripts not written yet.
+**Dark blue:** this repository (P1S3), protocol steps 8–10. **Light blue:** the other finished scripts (P1S1 · P1S1_COCO_Dataset_Retriever, step 3; P1S2 · P1S2_Copy_Generator, steps 4–7; P1S3b · P1S3b_Pinned_Reference, step 9b; P1S4 · P1S4_Thresholds-from_Calibration, steps 11–15). **Grey:** protocol documents, not scripts. **Dashed:** scripts not written yet, or steps not used for now.
 
 ## What it does
 
